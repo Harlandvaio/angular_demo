@@ -1,0 +1,21 @@
+<app-shell-layout-header />
+
+<mat-sidenav-container>
+    <mat-sidenav #sidenav mode="side" opened>
+        <mat-nav-list>
+                <mat-list-item routerLink="/demo" routerLinkActive="active-link">
+                Demo 測試元件
+                </mat-list-item>
+
+                <mat-list-item routerLink="/demo/manager" routerLinkActive="active-link">
+                Counter 管理
+                </mat-list-item>
+        </mat-nav-list>
+        </mat-sidenav>
+
+    <mat-sidenav-content>
+        <main>
+            <router-outlet />
+        </main>
+    </mat-sidenav-content>
+</mat-sidenav-container>

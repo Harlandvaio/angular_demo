@@ -1,0 +1,7 @@
+<div class="p-4 rounded-2xl shadow bg-white dark:bg-slate-800 flex flex-col items-center gap-3">
+  <div class="text-xs text-slate-500">我是 {{ id }} 計數器</div>
+  <div class="text-3xl font-bold text-slate-800 dark:text-slate-100">{{ state.value }}</div>
+
+  <button mat-button class="!rounded-xl !px-4 !py-2" (click)="increment()">按我 +1</button>
+  <button mat-button class="!rounded-xl !px-4 !py-2" (click)="reset()">重設</button>
+</div>
