@@ -3,6 +3,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { UiStateService } from '../../../core/ui-state';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-shell-layout-header',
@@ -11,11 +12,11 @@ import { UiStateService } from '../../../core/ui-state';
   styleUrl: './shell-layout-header.scss',
 })
 export class ShellLayoutHeader {
-  logout() {
-    console.log('logout');
-  }
+  constructor(private uiStateService: UiStateService, private router: Router) {}
 
-  constructor(private uiStateService: UiStateService) {}
+  logout() {
+    this.router.navigateByUrl('/login');
+  }
 
   // 實作給按鈕呼叫的方法
   zoomIn(): void {

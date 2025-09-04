@@ -1,30 +1,21 @@
-<div class="min-h-screen bg-slate-50 dark:bg-slate-900">
-  <div class="mx-auto max-w-5xl p-6 md:p-10">
-    <h1 class="text-3xl font-bold tracking-tight text-slate-800 dark:text-slate-100">
-      Demo 測試元件
-    </h1>
-
-    <div class="my-5 border-t border-slate-200 dark:border-slate-700"></div>
-
+<div class="min-h-screen bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100">
+  <div class="p-6">
+    <h2 class="text-2xl font-semibold mb-4">Demo 測試元件</h2>
     <section class="space-y-3">
       <h2 class="text-xl font-semibold text-slate-700 dark:text-slate-200">Counter 計數器</h2>
       <p class="text-slate-600 dark:text-slate-300">
         這是一個簡單的計數器，點擊按鈕可以增加數字，點擊重設可以清零計數器。
       </p>
     </section>
-
     <!-- 卡片網格 -->
     <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
       @for (item of states; track item.id) {
-        <app-counter [id]="item.id" />
+      <app-counter [id]="item.id" />
+      }@empty {
+      <div class="empty-state-message">
+        <p>目前沒有計數器可供顯示。</p>
+      </div>
       }
-    </div>
-
-    <!-- 跳轉到管理頁 -->
-    <div class="mt-8">
-      <button mat-button routerLink="/demo/manager">
-        前往管理頁
-      </button>
     </div>
   </div>
 </div>
