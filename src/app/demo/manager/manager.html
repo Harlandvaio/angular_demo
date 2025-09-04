@@ -6,16 +6,15 @@
       <button mat-button (click)="goToDemo()">
         回到 Demo 頁
       </button>
-
-      <form class="example-form">
+      <p>
         <mat-form-field class="example-full-width">
           <mat-label>Counter Name</mat-label>
-          <input matInput #counterName>
+          <input matInput [(ngModel)]="counterName">
         </mat-form-field>
-        <button matButton (click)="addCounter(counterName.value)">
+        <button matButton (click)="addCounter()">
           新增一個 Counter
         </button>
-      </form>
+      </p>
     </div>
 
     <table mat-table [dataSource]="dataSource" class="w-full bg-white dark:bg-slate-800 rounded-lg overflow-hidden">

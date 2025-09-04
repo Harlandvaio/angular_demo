@@ -4,7 +4,32 @@
   </button>
   <span>MiTAC Angular Web App</span>
   <span class="header-spacer"></span>
-  <button matIconButton class="example-icon" aria-label="Example icon-button with share icon" (click)="logout()" routerLink="/">
+  <button
+    matIconButton
+    class="example-icon"
+    aria-label="Example icon-button with share icon"
+    (click)="zoomIn()"
+    routerLink="/"
+  >
+    <mat-icon>zoom_in</mat-icon>
+  </button>
+  <button
+    matIconButton
+    class="example-icon"
+    aria-label="Example icon-button with share icon"
+    (click)="zoomOut()"
+    routerLink="/"
+  >
+    <mat-icon>zoom_out</mat-icon>
+  </button>
+
+  <button
+    matIconButton
+    class="example-icon"
+    aria-label="Example icon-button with share icon"
+    (click)="logout()"
+    routerLink="/"
+  >
     <mat-icon>logout</mat-icon>
   </button>
 </mat-toolbar>

@@ -2,6 +2,7 @@ import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { Page } from './page/page';
 import { Manager } from './manager/manager';
+import { Uiux } from './uiux/uiux';
 const routes: Routes = [
   {
     path: "",
@@ -9,6 +10,9 @@ const routes: Routes = [
   },{
     path: "manager",
     component: Manager
+  },{
+    path: "uiux",
+    component: Uiux
   }
 ];
 

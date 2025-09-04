@@ -6,11 +6,11 @@ import { Router } from '@angular/router';
 import {MatInputModule} from '@angular/material/input';
 import {MatFormFieldModule} from '@angular/material/form-field';
 import {FormsModule} from '@angular/forms';
-
+import {MatChipsModule} from '@angular/material/chips';
 
 @Component({
   selector: 'app-manager',
-  imports: [MatTableModule, MatButtonModule, MatInputModule, MatFormFieldModule, FormsModule],
+  imports: [MatTableModule, MatButtonModule, MatInputModule, MatFormFieldModule, FormsModule, MatChipsModule],
   templateUrl: './manager.html',
   styleUrl: './manager.scss'
 })
@@ -20,6 +20,7 @@ export class Manager implements OnInit {
   private router: Router = inject(Router);
   displayedColumns = ['id', 'value', 'actions'];
   @Input() dataSource = new MatTableDataSource<CounterState>([]);
+  counterName: string = '';
 
   ngOnInit() {
     this.reload();
@@ -27,7 +28,7 @@ export class Manager implements OnInit {
 
    reload() {
     // 重新指派陣列，確保 MatTable 變更偵測
-    // this.dataSource.data = [...this.svc.getAllCounters()];
+    this.dataSource.data = [...this.svc.getAllCounters()];
   }
 
   inc(id: string) {
@@ -49,8 +50,9 @@ export class Manager implements OnInit {
     this.router.navigate(['/demo']);
   }
 
-  addCounter(counterName: string) {
-    this.svc.addCounter(counterName);
+  addCounter() {
+    this.svc.addCounter(this.counterName);
+    this.counterName = '';
     this.reload();  
   }
 }

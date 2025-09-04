@@ -1,0 +1,12 @@
+<div class="min-h-screen bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100">
+  <div class="p-6">
+    <h2 class="text-2xl font-semibold mb-4">UIUX 測試頁面</h2>
+    <mat-form-field>
+      <mat-label>選擇日期</mat-label>
+      <input matInput [matDatepicker]="picker" />
+      <mat-hint>格式：民國 yyy/MM/dd</mat-hint>
+      <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+      <mat-datepicker #picker></mat-datepicker>
+    </mat-form-field>
+  </div>
+</div>
