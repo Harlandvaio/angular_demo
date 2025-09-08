@@ -16,4 +16,9 @@ export const routes: Routes = [
     path: 'login',
     loadChildren: () => import('./login/login-module').then((m) => m.LoginModule),
   },
+  {
+    path: 'demo2',
+    component: ShellLayout,
+    loadChildren: () => import('./demo2/demo2-module').then((m) => m.Demo2Module),
+  },
 ];

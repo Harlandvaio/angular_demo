@@ -1,0 +1,12 @@
+<h2 mat-dialog-title>更新一個Store Item</h2>
+<mat-dialog-content>
+  <p>請輸入要更新的data欄位資料</p>
+  <mat-form-field>
+    <mat-label>Data</mat-label>
+    <input matInput [(ngModel)]="itemData" />
+  </mat-form-field>
+</mat-dialog-content>
+<mat-dialog-actions>
+  <button matButton (click)="onNoClick()">關閉</button>
+  <button matButton [mat-dialog-close]="itemData()" cdkFocusInitial>確定</button>
+</mat-dialog-actions>

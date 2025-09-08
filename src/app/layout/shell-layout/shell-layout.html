@@ -1,25 +1,27 @@
 <app-shell-layout-header />
 
 <mat-sidenav-container>
-    <mat-sidenav #sidenav mode="side" opened>
-        <mat-nav-list>
-                <mat-list-item routerLink="/demo" routerLinkActive="active-link">
-                Demo 測試元件
-                </mat-list-item>
+  <mat-sidenav #sidenav mode="side" opened>
+    <mat-nav-list>
+      <mat-list-item routerLink="/demo" routerLinkActive="active-link">
+        Demo 測試元件
+      </mat-list-item>
 
-                <mat-list-item routerLink="/demo/manager" routerLinkActive="active-link">
-                Counter 管理
-                </mat-list-item>
+      <mat-list-item routerLink="/demo/manager" routerLinkActive="active-link">
+        Counter 管理
+      </mat-list-item>
 
-                <mat-list-item routerLink="/demo/uiux" routerLinkActive="active-link">
-                UIUX 測試頁面
-                </mat-list-item>
-        </mat-nav-list>
-        </mat-sidenav>
+      <mat-list-item routerLink="/demo2" routerLinkActive="active-link"> Store 管理 </mat-list-item>
 
-    <mat-sidenav-content>
-        <main>
-            <router-outlet />
-        </main>
-    </mat-sidenav-content>
+      <mat-list-item routerLink="/demo/uiux" routerLinkActive="active-link">
+        UIUX 測試頁面
+      </mat-list-item>
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <main>
+      <router-outlet />
+    </main>
+  </mat-sidenav-content>
 </mat-sidenav-container>
