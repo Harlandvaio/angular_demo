@@ -1,0 +1,40 @@
+// :host 確保元件能正確地佈局在其父容器中
+:host {
+  display: flex;
+  justify-content: center;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.form-container {
+  width: 100%;
+  max-width: 800px; // 設定表單的最大寬度
+}
+
+// 這是排版的關鍵
+.form-grid {
+  display: grid;
+
+  // 在寬螢幕上，建立兩個等寬的欄位
+  // 1fr 代表「一份可用的剩餘空間」
+  grid-template-columns: repeat(2, 1fr);
+
+  // 設定欄位之間和上下之間的間距
+  gap: 16px;
+}
+
+// 讓被標記為 .full-width 的元素，從第 1 條網格線橫跨到最後一條 (-1)
+.full-width {
+  grid-column: 1 / -1;
+}
+
+// 【響應式設計】
+// 當螢幕寬度小於 768px 時，套用以下規則
+@media (max-width: 768px) {
+  .form-grid {
+    // 將網格佈局改為單欄
+    grid-template-columns: 1fr;
+  }
+
+  // 在單欄佈局下，full-width 的設定就沒有必要了，但保留也無妨
+}

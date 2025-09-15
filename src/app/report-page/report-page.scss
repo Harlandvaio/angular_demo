@@ -1,0 +1,71 @@
+// :host 確保此頁面元件能撐滿整個 sidenav-content 的高度
+:host {
+  display: block;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+// 頁面主容器，使用 Flexbox 讓卡片垂直水平居中
+.page-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  padding: 24px;
+}
+
+// 設定卡片的最大寬度
+.task-card {
+  width: 100%;
+  max-width: 500px;
+}
+
+// 讓卡片內容垂直排列，並設定區塊之間的間距
+.task-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px; // 設定「操作區」、「分隔線」、「狀態區」之間的垂直間距
+}
+
+// 操作區，讓按鈕水平置中
+.action-area {
+  display: flex;
+  justify-content: center;
+  padding: 16px 0; // 給按鈕一些垂直空間
+}
+
+// 讓按鈕看起來更大，更像一個主要的操作按鈕
+.start-button {
+  padding: 8px 32px;
+  font-size: 16px;
+}
+
+// 狀態區，讓進度條和下載連結也垂直排列並置中
+.status-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px; // 狀態區內部元素的間距
+  padding: 16px 0;
+}
+
+.progress-container {
+  width: 100%;
+  text-align: center;
+}
+
+.progress-label {
+  margin-bottom: 8px;
+  font-size: 14px;
+  // 使用 Material Design 建議的次要文字顏色
+  color: mat.get-theme-color(
+    mat.define-light-theme(
+      (
+        color: (
+          primary: mat.define-palette(mat.$indigo-palette),
+        ),
+      )
+    ),
+    secondary-text
+  );
+}

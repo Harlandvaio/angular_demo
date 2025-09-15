@@ -21,4 +21,9 @@ export const routes: Routes = [
     component: ShellLayout,
     loadChildren: () => import('./demo2/demo2-module').then((m) => m.Demo2Module),
   },
+  {
+    path: 'report-page',
+    component: ShellLayout,
+    loadChildren: () => import('./report-page/report-page-module').then((m) => m.ReportPageModule),
+  },
 ];

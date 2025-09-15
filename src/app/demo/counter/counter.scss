@@ -1,0 +1,23 @@
+// counter.component.scss
+
+.counter-card {
+  // 讓卡片內容，特別是 header 和 actions 中的文字可以水平分散對齊
+  display: flex;
+  flex-direction: column;
+}
+
+mat-card-content {
+  // 讓內容區自動撐滿 header 和 actions 之間的剩餘空間
+  flex: 1 1 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.count-display {
+  // 讓數字變得非常巨大且醒目
+  font-size: 4rem; // 64px
+  font-weight: 500; // 中等粗細
+  margin: 16px 0;
+  line-height: 1;
+}

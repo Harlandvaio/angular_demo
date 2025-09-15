@@ -1,0 +1,42 @@
+@import '~@angular/material/theming';
+
+// 我們針對包圍整個頁面的 .bg-gray-900 class 來定義深色主題下的元件樣式
+.bg-gray-900 {
+  // 客製化 Outline Form Field
+  .mat-mdc-form-field {
+    // --mdc-text-field-input-text-color: 設定輸入文字的顏色
+    // --mat-mdc-form-field-label-text-color: 設定 Label 文字的顏色
+    // --mdc-text-field-outlined-color: 設定邊框顏色
+    // --mat-form-field-focus-outline-color: 設定 focus 時的邊框顏色
+    // --mat-form-field-hint-text-color: 設定 hint 文字的顏色
+    // --mat-icon-color: 設定 icon 顏色
+    @include mat.form-field-theme(
+      (
+        label-text-color: rgba(255, 255, 255, 0.7),
+        input-text-color: white,
+        caret-color: white,
+        outline-color: rgba(255, 255, 255, 0.3),
+        focused-outline-color: #6366f1,
+        // 對應 Tailwind 的 indigo-500
+        hint-text-color: rgba(255, 255, 255, 0.5),
+        icon-color: rgba(255, 255, 255, 0.7),
+      )
+    );
+  }
+
+  // 因為 mat-datepicker 的彈出面板是獨立的，我們需要單獨設定它的主題
+  .mat-datepicker-content {
+    // 這裡我們直接使用 Material 的深色主題預設值
+    @include mat.datepicker-theme(
+      mat.define-dark-theme(
+        (
+          color: (
+            primary: mat.define-palette(mat.$indigo-palette),
+            accent: mat.define-palette(mat.$pink-palette),
+          ),
+        )
+      )
+    );
+  }
+}
+@include mat.all-component-themes($light-theme);

@@ -11,10 +11,28 @@ import { startWith, takeUntil } from 'rxjs/operators';
 //步驟三：在模組或獨立元件中提供 (Provide) 設定
 import { MAT_DATE_LOCALE } from '@angular/material/core';
 import { MinguoDateAdapter, MAT_MINGUO_DATE_FORMATS } from '../../core/minguo-date-adapter';
+import {
+  MatCard,
+  MatCardActions,
+  MatCardContent,
+  MatCardHeader,
+  MatCardTitle,
+} from '@angular/material/card';
 
 @Component({
   selector: 'app-uiux',
-  imports: [MatFormFieldModule, MatInputModule, MatDatepickerModule, MatDatepickerModule],
+  imports: [
+    MatFormFieldModule,
+    MatInputModule,
+    MatDatepickerModule,
+    MatDatepickerModule,
+    MatCardActions,
+    MatCard,
+    MatCardHeader,
+    MatCardTitle,
+    MatCardContent,
+    MatButtonModule,
+  ],
   providers: [
     provideNativeDateAdapter(),
     { provide: MAT_DATE_LOCALE, useValue: 'zh-TW' },

@@ -2,6 +2,7 @@
   <div class="p-6">
     <h2 class="text-2xl font-semibold mb-4">Store 管理</h2>
     <button matButton (click)="onAdd()"><mat-icon>add</mat-icon>新增</button>
+    <button matButton (click)="openAddDialog()"><mat-icon>add</mat-icon>新增(使用form)</button>
     <table mat-table [dataSource]="dataSource">
       <ng-container matColumnDef="id">
         <th mat-header-cell *matHeaderCellDef>ID(8)</th>
@@ -30,7 +31,7 @@
       <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
     </table>
     <mat-paginator
-      [length]="5"
+      [length]="50"
       [pageSize]="5"
       [pageSizeOptions]="[5, 10, 25, 100]"
       aria-label="Select page"

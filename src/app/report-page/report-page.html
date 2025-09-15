@@ -1,0 +1,47 @@
+<div class="page-container mat-typography">
+  <mat-card class="task-card">
+    <mat-card-header>
+      <mat-card-title>長交易處理</mat-card-title>
+      <mat-card-subtitle>點擊按鈕以開始產生報表</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content class="task-card-content">
+      <div class="action-area">
+        <button
+          mat-raised-button
+          color="primary"
+          (click)="startReportTask()"
+          [disabled]="isGenerating"
+          class="start-button"
+        >
+          {{ isGenerating ? '報表產生中...' : '開始產生報表' }}
+        </button>
+      </div>
+
+      @if (isGenerating || downloadUrl) {
+      <mat-divider></mat-divider>
+
+      <div class="status-area">
+        @if (isGenerating || progress === 100) {
+        <div class="progress-container">
+          <p class="progress-label">進度: {{ progress }}%</p>
+          <mat-progress-bar mode="determinate" [value]="progress"></mat-progress-bar>
+        </div>
+        } @if (downloadUrl) {
+        <div class="download-link-container">
+          <a
+            mat-stroked-button
+            color="accent"
+            [href]="'http://localhost:3000' + downloadUrl"
+            target="_blank"
+          >
+            <mat-icon>cloud_download</mat-icon>
+            下載報表
+          </a>
+        </div>
+        }
+      </div>
+      }
+    </mat-card-content>
+  </mat-card>
+</div>

@@ -10,6 +10,7 @@ import { UpdateStoreItemDialog } from '../update-store-item-dialog/update-store-
 import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { SnackBarAnnotated } from '../../snack-bar-annotated/snack-bar-annotated';
+import { AddStoreDialog } from '../add-store-dialog/add-store-dialog';
 
 @Component({
   selector: 'app-store-page',
@@ -34,13 +35,19 @@ export class StorePage implements OnInit {
   dataToUpdate = '';
   readonly addDialog = inject(MatDialog);
   readonly updateDialog = inject(MatDialog);
+  private dialogWithForm = inject(MatDialog); // dialog with form
 
   private _snackBar = inject(MatSnackBar);
 
-  ngOnInit(): void {
-    this.svc.getAll$().subscribe((res: Store[]) => {
-      this.dataSource.data = res;
+  load() {
+    this.svc.getAll$().subscribe({
+      next: (res) => (this.dataSource.data = res),
+      error: (err) => console.error('讀取失敗', err),
     });
+  }
+
+  ngOnInit(): void {
+    this.load();
   }
 
   // [client分頁] 在 ngAfterViewInit 生命週期掛鉤中進行連結
@@ -90,6 +97,7 @@ export class StorePage implements OnInit {
             }
             return item;
           });
+          this.load();
           this.showNotificatio('更新成功');
         });
       }
@@ -103,10 +111,10 @@ export class StorePage implements OnInit {
         message: message,
         icon: 'check_circle', // 您可以動態決定要顯示哪個 icon
       },
-      // duration: 30000, // 顯示 3 秒
+      duration: 30000, // 顯示 3 秒
       verticalPosition: 'bottom', // 顯示在頂部
       horizontalPosition: 'end', // 水平置中
-      panelClass: ['success-snackbar'], // (可選) 加上自訂 class 來改變背景色等
+      panelClass: ['tw-success-snack'], // (可選) 加上自訂 class 來改變背景色等
     });
   }
 
@@ -119,7 +127,22 @@ export class StorePage implements OnInit {
       duration: 5000,
       verticalPosition: 'bottom',
       horizontalPosition: 'end',
-      panelClass: ['error-snackbar'],
+      panelClass: ['tw-error-snack'],
+    });
+  }
+
+  openAddDialog() {
+    const ref = this.dialogWithForm.open(AddStoreDialog, {
+      width: '480px',
+      disableClose: true, // 強制用戶按下送出或取消
+      autoFocus: true,
+    });
+
+    ref.afterClosed().subscribe((created: Store | null | undefined) => {
+      if (created) {
+        this.showNotificatio('新增成功');
+        this.load(); // 重新載入表格
+      }
     });
   }
 }

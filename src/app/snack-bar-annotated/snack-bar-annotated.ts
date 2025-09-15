@@ -21,7 +21,7 @@ import {
       color: hotpink;
     }
   `,
-  imports: [MatButtonModule, MatSnackBarLabel, MatSnackBarActions, MatSnackBarAction, MatIcon],
+  imports: [MatButtonModule, MatSnackBarLabel, MatSnackBarActions, MatSnackBarAction],
 })
 export class SnackBarAnnotated {
   // 注入 MatSnackBarRef 來取得對當前 snackbar 的控制權

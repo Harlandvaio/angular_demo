@@ -1,0 +1,33 @@
+<h2 mat-dialog-title class="text-xl font-semibold mb-4">新增資料</h2>
+
+<form [formGroup]="form" (ngSubmit)="onSubmit()" mat-dialog-content class="space-y-4">
+  <mat-form-field class="w-full">
+    <mat-label>資料</mat-label>
+    <textarea
+      matInput
+      formControlName="data"
+      required
+      [disabled]="submitting()"
+      rows="4"
+    ></textarea>
+    <mat-hint>請填入要儲存的資料, 最長80字元</mat-hint>
+
+    @if (form.controls.data.hasError('required')) {
+    <mat-error>必填, 不然你按取消</mat-error>
+    } @if (form.controls.data.hasError('maxlength')) {
+    <mat-error>太長了, 都說80字元了...</mat-error>
+    }
+  </mat-form-field>
+</form>
+
+<div mat-dialog-actions class="flex justify-end gap-2 mt-4">
+  <button mat-button (click)="close()" [disabled]="submitting()">取消</button>
+  <button
+    mat-raised-button
+    color="primary"
+    [disabled]="form.invalid || submitting()"
+    (click)="onSubmit()"
+  >
+    送出
+  </button>
+</div>

@@ -1,0 +1,60 @@
+// :host 確保此頁面元件能撐滿整個sidenav-content的高度
+:host {
+  display: block;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+// 頁面主容器，提供內邊距
+.demo-page-container {
+  padding: 24px; // 約等於 Tailwind 的 p-6
+}
+
+// 頁面標題區塊的樣式
+.page-header {
+  margin-bottom: 32px; // 提供與下方內容的間距
+
+  h1 {
+    // mat-typography 會自動套用 display-small 或 headline-large 的樣式
+    // 如果需要微調，可以在這裡覆寫
+    margin-bottom: 8px;
+  }
+
+  p {
+    // mat-typography 會自動套用 body-large 的樣式
+    // 我們可以改變它的顏色，讓它看起來像次要文字
+    color: rgba(0, 0, 0, 0.6);
+  }
+}
+
+// 【關鍵】響應式網格佈局
+.counter-grid {
+  display: grid;
+  gap: 16px; // 設定網格間的間距
+
+  // 預設 (手機螢幕)：單欄
+  grid-template-columns: 1fr;
+
+  // 當螢幕寬度 >= 640px (對應 Tailwind 的 sm)
+  @media (min-width: 640px) {
+    grid-template-columns: repeat(2, 1fr); // 變為兩欄
+  }
+
+  // 當螢幕寬度 >= 1024px (對應 Tailwind 的 lg)
+  @media (min-width: 1024px) {
+    grid-template-columns: repeat(4, 1fr); // 變為四欄
+  }
+}
+
+.empty-state-message {
+  // 讓 empty 訊息所在的 grid item 橫跨所有欄位
+  grid-column: 1 / -1;
+
+  // 簡單的置中樣式
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 48px;
+  color: rgba(0, 0, 0, 0.54);
+  font-style: italic;
+}
